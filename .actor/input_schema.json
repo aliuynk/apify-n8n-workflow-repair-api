@@ -1,0 +1,32 @@
+{
+  "title": "n8n Workflow Repair Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "workflows": {
+      "title": "Workflows (Raw JSON Strings or Objects)",
+      "type": "array",
+      "description": "List of raw ChatGPT/Claude markdown or JSON strings (or n8n workflow objects) to audit and repair.",
+      "editor": "json",
+      "prefill": [
+        "```json\n{\"name\":\"Broken AI Lead Flow\",\"nodes\":[{\"name\":\"Hook\",\"type\":\"n8n-nodes-base.webhook\",\"parameters\":{}},{\"name\":\"GPT\",\"type\":\"n8n-nodes-base.chatGpt\",\"parameters\":{\"apiKey\":\"sk-proj-EXAMPLE9876543210ABCDEFGHIJK\",\"prompt\":\"Score {{ $json.company }}\"}}],\"connections\":{\"Hook\":{\"main\":[[{\"node\":\"GPT\",\"type\":\"main\",\"index\":0}]]}}}\n```"
+      ]
+    },
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Use 'repair' to auto-fix and return clean importable JSON, or 'audit' for diagnostics only.",
+      "editor": "select",
+      "default": "repair",
+      "enum": ["repair", "audit"],
+      "enumTitles": ["Repair & Output Clean Workflow", "Audit Only (Diagnostics)"]
+    },
+    "addRetries": {
+      "title": "Harden HTTP Nodes with Retries",
+      "type": "boolean",
+      "description": "Automatically add retryOnFail=true (maxTries=3, waitBetweenTries=1500) to HTTP Request nodes.",
+      "default": true
+    }
+  },
+  "required": ["workflows"]
+}

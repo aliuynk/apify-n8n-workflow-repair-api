@@ -1,0 +1,11 @@
+{
+  "actorSpecification": 1,
+  "name": "n8n-workflow-repair-api",
+  "title": "n8n AI-Workflow Linter & JSON Auto-Repair API",
+  "description": "Deterministically audits and auto-repairs broken ChatGPT/Claude n8n workflow JSONs: maps 21+ hallucinated node types, updates typeVersions, adds webhookIds, prefixes expressions with '=', fixes connections, and redacts leaked secrets.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

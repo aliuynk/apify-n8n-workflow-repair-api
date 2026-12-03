@@ -1,0 +1,15 @@
+{
+  "name": "apify-n8n-workflow-repair-api",
+  "version": "1.0.0",
+  "description": "Deterministic Pay-Per-Event n8n AI-workflow linter & JSON auto-repair Apify Actor.",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node test/test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  },
+  "license": "MIT"
+}
