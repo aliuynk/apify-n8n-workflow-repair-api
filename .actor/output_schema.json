@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output of n8n AI-Workflow Linter & JSON Auto-Repair API",
+  "description": "Repaired import-ready n8n workflow JSONs, health scores, and applied diagnostics dataset.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Repaired Workflows Dataset",
+      "description": "Dataset containing audited scores, fixes applied, and repaired n8n workflow JSON objects.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

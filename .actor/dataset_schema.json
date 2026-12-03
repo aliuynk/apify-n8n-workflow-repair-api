@@ -1,0 +1,106 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "index": {
+        "type": "integer",
+        "description": "Zero-based input workflow index.",
+        "nullable": true,
+        "example": 0
+      },
+      "workflowName": {
+        "type": "string",
+        "description": "Resolved n8n workflow name.",
+        "nullable": true,
+        "example": "Broken AI Lead Flow"
+      },
+      "mode": {
+        "type": "string",
+        "description": "Execution mode used: repair or audit.",
+        "nullable": true,
+        "example": "repair"
+      },
+      "okBefore": {
+        "type": "boolean",
+        "description": "Whether the input workflow passed validation before auto-repair.",
+        "nullable": true,
+        "example": false
+      },
+      "okAfter": {
+        "type": "boolean",
+        "description": "Whether the resulting workflow passes deterministic validation cleanly.",
+        "nullable": true,
+        "example": true
+      },
+      "healthScoreBefore": {
+        "type": "integer",
+        "description": "0-100 structural & security health score before repair.",
+        "nullable": true,
+        "example": 0
+      },
+      "healthScoreAfter": {
+        "type": "integer",
+        "description": "0-100 structural & security health score after repair.",
+        "nullable": true,
+        "example": 100
+      },
+      "fixesCount": {
+        "type": "integer",
+        "description": "Total deterministic fixes applied to the workflow JSON.",
+        "nullable": true,
+        "example": 12
+      },
+      "fixesApplied": {
+        "type": "array",
+        "description": "Human-readable list of repairs applied.",
+        "items": { "type": "string" },
+        "nullable": true,
+        "example": ["Replaced hallucinated type \"n8n-nodes-base.chatGpt\" -> \"@n8n/n8n-nodes-langchain.openAi\""]
+      },
+      "repairedWorkflow": {
+        "type": "object",
+        "description": "Clean import-ready n8n workflow JSON object.",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true,
+        "nullable": true,
+        "example": { "name": "Example Workflow", "nodes": [], "connections": {} }
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "Audit and auto-repair results per n8n workflow",
+      "transformation": {
+        "fields": [
+          "workflowName",
+          "mode",
+          "okBefore",
+          "okAfter",
+          "healthScoreBefore",
+          "healthScoreAfter",
+          "fixesCount",
+          "fixesApplied"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "workflowName": { "label": "Workflow", "format": "text" },
+          "mode": { "label": "Mode", "format": "text" },
+          "okBefore": { "label": "Valid Before", "format": "boolean" },
+          "okAfter": { "label": "Valid After", "format": "boolean" },
+          "healthScoreBefore": { "label": "Score Before", "format": "number" },
+          "healthScoreAfter": { "label": "Score After", "format": "number" },
+          "fixesCount": { "label": "Fixes Applied", "format": "number" },
+          "fixesApplied": { "label": "Fix Summary", "format": "array" }
+        }
+      }
+    }
+  }
+}
